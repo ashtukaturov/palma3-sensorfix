@@ -17,16 +17,17 @@ Observed on firmware 4.3.1 (Android 16). Measured: ~50 mA asleep before, ~4.7 mA
 Putting the sensor service into RESTRICTED mode powers the sensor down:
 
 ```bash
-adb shell dumpsys sensorservice restrict .batterytest
+adb shell dumpsys sensorservice restrict com.android.server
 ```
 
-That mode is lost on reboot. This app re-applies it at every boot (`LOCKED_BOOT_COMPLETED` / `BOOT_COMPLETED`) by calling `Debug.dumpService("sensorservice", …, {"restrict", ".batterytest"})`. Opening the app re-applies it too and shows the current mode.
+That mode is lost on reboot. This app re-applies it at every boot (`LOCKED_BOOT_COMPLETED` / `BOOT_COMPLETED`) by calling `Debug.dumpService("sensorservice", …, {"restrict", "com.android.server"})`. Opening the app re-applies it too and shows the current mode.
 
 The "Sensors Off" developer tile does **not** help: it blocks sensor data but leaves the sensor running.
 
 ## Side effects
 
-- Auto-rotate, auto-brightness and other sensor features stop working while the mode is active.
+- Only sensor clients inside the Android system server (names containing `com.android.server`) keep working: auto-rotate and system auto-brightness. SystemUI's lock-screen proximity listener, which causes the drain, is blocked.
+- Sensors are unavailable to ordinary apps (step counters, compass apps, games) while the mode is active.
 - PIN, fingerprint, camera and microphone are unaffected.
 - The app holds `android.permission.DUMP` (read access to system diagnostics). It requests no network permission.
 
@@ -50,7 +51,7 @@ The app must be launched once (last command) or Android will not deliver boot ev
 ## Verify
 
 ```bash
-adb shell dumpsys sensorservice | grep "Operating Mode"
+adb shell dumpsys sensorservice | grep "^Mode"
 ```
 
-should print `Operating Mode: RESTRICTED` after a reboot.
+should print `Mode : RESTRICTED : com.android.server` after a reboot.
