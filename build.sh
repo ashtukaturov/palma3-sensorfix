@@ -24,7 +24,7 @@ javac -source 11 -target 11 -nowarn -classpath "$JAR" -d out/classes $(find src 
 
 if [ ! -f "$KS" ]; then
   keytool -genkeypair -keystore "$KS" -storepass "$KS_PASS" -keypass "$KS_PASS" -alias key \
-    -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Palma Sensor Fix"
+    -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Palma 3 Sensor Fix"
 fi
 "$BT/apksigner" sign --ks "$KS" --ks-pass "pass:$KS_PASS" --out sensorfix.apk out/aligned.apk
 echo "Built $(pwd)/sensorfix.apk"

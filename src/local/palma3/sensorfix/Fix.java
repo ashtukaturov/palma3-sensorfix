@@ -1,4 +1,4 @@
-package local.palma.sensorfix;
+package local.palma3.sensorfix;
 
 import android.content.Context;
 import android.os.Debug;
@@ -10,7 +10,7 @@ import java.nio.file.Files;
 /** Puts the sensor service into RESTRICTED mode, same as
  *  "adb shell dumpsys sensorservice restrict com.android.server". Needs the DUMP permission. */
 final class Fix {
-    static final String TAG = "PalmaSensorFix";
+    static final String TAG = "Palma3SensorFix";
 
     /** Sensor clients whose name contains this string stay allowed. System-server clients
      *  (auto-rotate, auto-brightness) match; SystemUI's lock-screen proximity listener does not. */

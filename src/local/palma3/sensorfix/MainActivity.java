@@ -1,4 +1,4 @@
-package local.palma.sensorfix;
+package local.palma3.sensorfix;
 
 import android.app.Activity;
 import android.os.Bundle;
@@ -10,7 +10,7 @@ public final class MainActivity extends Activity {
         TextView tv = new TextView(this);
         tv.setTextSize(20);
         tv.setPadding(48, 96, 48, 48);
-        tv.setText("Palma Sensor Fix\n\n" + Fix.apply(this));
+        tv.setText("Palma 3 Sensor Fix\n\n" + Fix.apply(this));
         setContentView(tv);
     }
 }

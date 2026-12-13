@@ -1,4 +1,4 @@
-# Palma Sensor Fix
+# Palma 3 Sensor Fix
 
 A tiny Android helper app that restores deep sleep on the Onyx Boox Palma 3 when a screen lock (PIN) is set.
 
@@ -40,8 +40,8 @@ Needs the Android SDK (build-tools and one platform) and a JDK; Android Studio's
 ```bash
 ./build.sh
 adb install -r sensorfix.apk
-adb shell pm grant local.palma.sensorfix android.permission.DUMP
-adb shell am start -n local.palma.sensorfix/.MainActivity
+adb shell pm grant local.palma3.sensorfix android.permission.DUMP
+adb shell am start -n local.palma3.sensorfix/.MainActivity
 ```
 
 The app must be launched once (last command) or Android will not deliver boot events to it. USB debugging is only needed for installation and can be switched off afterwards.

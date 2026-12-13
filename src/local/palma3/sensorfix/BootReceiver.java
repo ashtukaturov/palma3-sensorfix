@@ -1,4 +1,4 @@
-package local.palma.sensorfix;
+package local.palma3.sensorfix;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
