@@ -55,3 +55,7 @@ adb shell dumpsys sensorservice | grep "^Mode"
 ```
 
 should print `Mode : RESTRICTED : com.android.server` after a reboot.
+
+## Note on installing
+
+After `adb install`, launch the app and wait about a minute before rebooting. Android saves the "has been launched" state with a delay; rebooting immediately leaves the app in the stopped state and it will not run at boot.
